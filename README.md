@@ -23,3 +23,24 @@ Malicious links are detected in real-time and trigger a **pop-up alert** and **r
 ```bash
 git clone https://github.com/IdreesMohamed/Phishing-Detector.git
 cd Phishing-Detector
+
+
+from flask import Flask
+import RPi.GPIO as GPIO
+
+app = Flask(__name__)
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(17, GPIO.OUT)
+
+@app.route('/trigger')
+def trigger():
+    GPIO.output(17, True)
+    return "ALERT TRIGGERED"
+
+@app.route('/off')
+def off():
+    GPIO.output(17, False)
+    return "OFF"
+
+app.run(host='0.0.0.0', port=5000)
